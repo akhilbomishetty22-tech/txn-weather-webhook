@@ -1,0 +1,8 @@
+transaction_id,order_id,event_type,status,city,amount_inr
+TXN-2601101,ORD-38001,transaction.completed,SUCCESS,Hyderabad,2060.5
+TXN-2601102,ORD-38002,transaction.completed,SUCCESS,Pune,2322.0
+TXN-2601103,ORD-38003,transaction.completed,SUCCESS,Bengaluru,2583.5
+TXN-2601104,ORD-38004,transaction.completed,SUCCESS,Chennai,2845.0
+TXN-2601105,ORD-38005,transaction.completed,SUCCESS,Jaipur,3106.5
+TXN-2601198,ORD-38998,transaction.failed,FAILED,Hyderabad,199.0
+TXN-2601199,ORD-38999,transaction.completed,SUCCESS,Unknown,299.0

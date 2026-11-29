@@ -1,0 +1,135 @@
+[
+  {
+    "case": "TC06",
+    "before": 5,
+    "after": 5,
+    "detail": {
+      "status": 202,
+      "body": {
+        "transaction_id": "TXN-2601198",
+        "outcome": "ignored",
+        "reason": "not_a_successful_transaction"
+      },
+      "ms": 16
+    }
+  },
+  {
+    "case": "TC07",
+    "before": 5,
+    "after": 5,
+    "detail": {
+      "status": 400,
+      "body": {
+        "transaction_id": "TXN-2601199",
+        "outcome": "error",
+        "error": "invalid_coordinates"
+      },
+      "ms": 6
+    }
+  },
+  {
+    "case": "TC08",
+    "before": 5,
+    "after": 5,
+    "detail": {
+      "status": 401,
+      "body": {
+        "error": "unauthorized"
+      },
+      "ms": 3
+    }
+  },
+  {
+    "case": "TC09",
+    "before": 5,
+    "after": 5,
+    "detail": {
+      "status": 404,
+      "body": {
+        "transaction_id": "TXN-2609999",
+        "outcome": "error",
+        "error": "transaction_not_found"
+      },
+      "ms": 6
+    }
+  },
+  {
+    "case": "TC10",
+    "before": 5,
+    "after": 5,
+    "detail": {
+      "status": 504,
+      "body": {
+        "transaction_id": "TXN-2601101",
+        "outcome": "error",
+        "error": "weather_timeout"
+      },
+      "ms": 2550
+    }
+  },
+  {
+    "case": "TC11",
+    "before": 5,
+    "after": 5,
+    "detail": {
+      "status": 504,
+      "body": {
+        "transaction_id": "TXN-2601101",
+        "outcome": "error",
+        "error": "channel_timeout"
+      },
+      "ms": 2566
+    }
+  },
+  {
+    "case": "TC12",
+    "before": 5,
+    "after": 5,
+    "detail": {
+      "status": 400,
+      "body": {
+        "outcome": "error",
+        "error": "malformed_json"
+      },
+      "ms": 4
+    }
+  },
+  {
+    "case": "TC13",
+    "before": 5,
+    "after": 6,
+    "detail": {
+      "delivery_id": "DEL-0006",
+      "received_at": "2026-11-29T12:32:39.108Z",
+      "payload": {
+        "event": "transaction_weather_notification",
+        "transaction_id": "TXN-2601102",
+        "order_id": "ORD-38002",
+        "status": "SUCCESS",
+        "amount_inr": 2322,
+        "location": "Pune",
+        "weather": {
+          "temperature_c": 22.9,
+          "humidity_percent": 59,
+          "weather_code": 2,
+          "observed_at": "2026-11-27T09:45"
+        },
+        "completed_at": "2026-11-27T06:12:00+05:30"
+      }
+    }
+  },
+  {
+    "case": "TC14",
+    "before": 6,
+    "after": 6,
+    "detail": {
+      "status": 502,
+      "body": {
+        "transaction_id": "TXN-2601101",
+        "outcome": "error",
+        "error": "channel_rejected"
+      },
+      "ms": 54
+    }
+  }
+]

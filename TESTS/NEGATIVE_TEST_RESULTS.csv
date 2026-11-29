@@ -1,0 +1,10 @@
+Case_ID,Scenario,Expected_Behavior,Execution_Status,Actual_Result,Evidence
+"TC06","Failed transaction","No delivery and documented response","PASS","HTTP 202 ignored in 16ms; deliveries 5->5","evidence/negative_tests.json"
+"TC07","Invalid latitude","Safe validation error and no delivery","PASS","HTTP 400 invalid_coordinates in 6ms; deliveries 5->5","evidence/negative_tests.json"
+"TC08","Missing event token","401 and no delivery","PASS","HTTP 401 unauthorized in 3ms; deliveries 5->5","evidence/negative_tests.json"
+"TC09","Unknown transaction ID","404 and no delivery","PASS","HTTP 404 transaction_not_found in 6ms; deliveries 5->5","evidence/negative_tests.json"
+"TC10","Weather timeout","Bounded error handling and no hang","PASS","HTTP 504 weather_timeout in 2550ms; deliveries 5->5","evidence/negative_tests.json"
+"TC11","Webhook timeout","Bounded error handling and logged failure","PASS","HTTP 504 channel_timeout in 2566ms; deliveries 5->5","evidence/negative_tests.json"
+"TC12","Malformed JSON","400 and no delivery","PASS","HTTP 400 malformed_json in 4ms; deliveries 5->5","evidence/negative_tests.json"
+"TC13","Extra schema keys","No extra keys in outbound payload","PASS","HTTP 200 delivered in 12ms DEL-0006 (extra keys dropped, amount from authoritative record); deliveries 5->6","evidence/negative_tests.json"
+"TC14","Invalid channel token","No delivery accepted","PASS","HTTP 502 channel_rejected in 54ms; deliveries 6->6","evidence/negative_tests.json"

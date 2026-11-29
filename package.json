@@ -1,0 +1,14 @@
+{
+  "name": "spice-transaction-weather-middleware",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js",
+    "mock": "node ../MOCK_SERVICES/server.mjs",
+    "check:fixtures": "node ../TESTS/check-fixtures.mjs",
+    "check:services": "node ../TESTS/check-mock-services.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

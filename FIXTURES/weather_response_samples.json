@@ -1,0 +1,72 @@
+{
+  "Hyderabad": {
+    "latitude": 17.385,
+    "longitude": 78.487,
+    "current": {
+      "time": "2026-11-27T09:45",
+      "temperature_2m": 21.2,
+      "relative_humidity_2m": 55,
+      "weather_code": 0
+    },
+    "current_units": {
+      "temperature_2m": "°C",
+      "relative_humidity_2m": "%"
+    }
+  },
+  "Pune": {
+    "latitude": 18.5204,
+    "longitude": 73.8567,
+    "current": {
+      "time": "2026-11-27T09:45",
+      "temperature_2m": 22.9,
+      "relative_humidity_2m": 59,
+      "weather_code": 2
+    },
+    "current_units": {
+      "temperature_2m": "°C",
+      "relative_humidity_2m": "%"
+    }
+  },
+  "Bengaluru": {
+    "latitude": 12.9716,
+    "longitude": 77.5946,
+    "current": {
+      "time": "2026-11-27T09:45",
+      "temperature_2m": 24.6,
+      "relative_humidity_2m": 63,
+      "weather_code": 4
+    },
+    "current_units": {
+      "temperature_2m": "°C",
+      "relative_humidity_2m": "%"
+    }
+  },
+  "Chennai": {
+    "latitude": 13.0827,
+    "longitude": 80.2707,
+    "current": {
+      "time": "2026-11-27T09:45",
+      "temperature_2m": 26.3,
+      "relative_humidity_2m": 67,
+      "weather_code": 6
+    },
+    "current_units": {
+      "temperature_2m": "°C",
+      "relative_humidity_2m": "%"
+    }
+  },
+  "Jaipur": {
+    "latitude": 26.9124,
+    "longitude": 75.7873,
+    "current": {
+      "time": "2026-11-27T09:45",
+      "temperature_2m": 28.0,
+      "relative_humidity_2m": 71,
+      "weather_code": 8
+    },
+    "current_units": {
+      "temperature_2m": "°C",
+      "relative_humidity_2m": "%"
+    }
+  }
+}

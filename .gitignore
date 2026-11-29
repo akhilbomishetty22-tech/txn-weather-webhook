@@ -2,3 +2,9 @@
 .env
 __pycache__/
 .pytest_cache/
+node_modules/
+
+.vscode/
+.postman/
+postman/globals/
+postman/collections/

@@ -1,0 +1,6 @@
+Run_ID,Case_ID,Transaction_ID,Timestamp_ISO,Weather_Mode,Expected,Actual_HTTP_Status,Observed_Channel_Delivery_ID,Result,Evidence_Reference,Notes
+RUN01,TC01,TXN-2601101,2026-11-29T12:29:37.659Z,mock,One correctly mapped notification,200,DEL-0001,PASS,evidence/channel_deliveries.json,Receiver record verified and schema matched
+RUN02,TC02,TXN-2601102,2026-11-29T12:29:37.768Z,mock,One correctly mapped notification,200,DEL-0002,PASS,evidence/channel_deliveries.json,Receiver record verified and schema matched
+RUN03,TC03,TXN-2601103,2026-11-29T12:29:37.785Z,mock,One correctly mapped notification,200,DEL-0003,PASS,evidence/channel_deliveries.json,Receiver record verified and schema matched
+RUN04,TC04,TXN-2601104,2026-11-29T12:29:37.801Z,mock,One correctly mapped notification,200,DEL-0004,PASS,evidence/channel_deliveries.json,Receiver record verified and schema matched
+RUN05,TC05,TXN-2601105,2026-11-29T12:29:37.815Z,mock,One correctly mapped notification,200,DEL-0005,PASS,evidence/channel_deliveries.json,Receiver record verified and schema matched
