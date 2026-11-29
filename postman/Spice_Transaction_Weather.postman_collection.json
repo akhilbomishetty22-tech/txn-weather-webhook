@@ -1,0 +1,688 @@
+{
+  "info": {
+    "name": "Spice Transaction Weather Webhook - Verification",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Verification collection for the Node.js transaction -> weather -> channel webhook middleware. Setup: start MOCK_SERVICES/server.mjs and src/app.js (see README), then set the collection variable event_token to the EVENT_TOKEN from your local .env as a CURRENT value only. Never commit or share real tokens. Every request has assertions in its Tests tab. Weather mode used for the recorded evidence: mock."
+  },
+  "variable": [
+    {
+      "key": "middleware_base",
+      "value": "http://127.0.0.1:4200"
+    },
+    {
+      "key": "mock_base",
+      "value": "http://127.0.0.1:4100"
+    },
+    {
+      "key": "event_token",
+      "value": ""
+    },
+    {
+      "key": "channel_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "SUCCESS TXN-2601101",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "{{event_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2601101\",\n  \"event_type\": \"transaction.completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Completed event for TXN-2601101. Expected: HTTP 200, outcome delivered and a receiver delivery id. The middleware re-reads the authoritative transaction, fetches weather for its coordinates and forwards the exact notification schema."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('outcome is delivered', () => pm.expect(pm.response.json().outcome).to.eql('delivered'));",
+              "pm.test('Receiver delivery id returned', () => pm.expect(pm.response.json().delivery_id).to.match(/^DEL-\\d{4}$/));",
+              "pm.test('Response does not echo tokens', () => { const t = pm.variables.get('event_token'); if (t) { pm.expect(pm.response.text()).to.not.include(t); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SUCCESS TXN-2601102",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "{{event_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2601102\",\n  \"event_type\": \"transaction.completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Completed event for TXN-2601102. Expected: HTTP 200, outcome delivered and a receiver delivery id. The middleware re-reads the authoritative transaction, fetches weather for its coordinates and forwards the exact notification schema."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('outcome is delivered', () => pm.expect(pm.response.json().outcome).to.eql('delivered'));",
+              "pm.test('Receiver delivery id returned', () => pm.expect(pm.response.json().delivery_id).to.match(/^DEL-\\d{4}$/));",
+              "pm.test('Response does not echo tokens', () => { const t = pm.variables.get('event_token'); if (t) { pm.expect(pm.response.text()).to.not.include(t); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SUCCESS TXN-2601103",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "{{event_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2601103\",\n  \"event_type\": \"transaction.completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Completed event for TXN-2601103. Expected: HTTP 200, outcome delivered and a receiver delivery id. The middleware re-reads the authoritative transaction, fetches weather for its coordinates and forwards the exact notification schema."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('outcome is delivered', () => pm.expect(pm.response.json().outcome).to.eql('delivered'));",
+              "pm.test('Receiver delivery id returned', () => pm.expect(pm.response.json().delivery_id).to.match(/^DEL-\\d{4}$/));",
+              "pm.test('Response does not echo tokens', () => { const t = pm.variables.get('event_token'); if (t) { pm.expect(pm.response.text()).to.not.include(t); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SUCCESS TXN-2601104",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "{{event_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2601104\",\n  \"event_type\": \"transaction.completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Completed event for TXN-2601104. Expected: HTTP 200, outcome delivered and a receiver delivery id. The middleware re-reads the authoritative transaction, fetches weather for its coordinates and forwards the exact notification schema."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('outcome is delivered', () => pm.expect(pm.response.json().outcome).to.eql('delivered'));",
+              "pm.test('Receiver delivery id returned', () => pm.expect(pm.response.json().delivery_id).to.match(/^DEL-\\d{4}$/));",
+              "pm.test('Response does not echo tokens', () => { const t = pm.variables.get('event_token'); if (t) { pm.expect(pm.response.text()).to.not.include(t); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SUCCESS TXN-2601105",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "{{event_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2601105\",\n  \"event_type\": \"transaction.completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Completed event for TXN-2601105. Expected: HTTP 200, outcome delivered and a receiver delivery id. The middleware re-reads the authoritative transaction, fetches weather for its coordinates and forwards the exact notification schema."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('outcome is delivered', () => pm.expect(pm.response.json().outcome).to.eql('delivered'));",
+              "pm.test('Receiver delivery id returned', () => pm.expect(pm.response.json().delivery_id).to.match(/^DEL-\\d{4}$/));",
+              "pm.test('Response does not echo tokens', () => { const t = pm.variables.get('event_token'); if (t) { pm.expect(pm.response.text()).to.not.include(t); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "FAILED transaction - no forward",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "{{event_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2601198\",\n  \"event_type\": \"transaction.failed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Failed transaction. Expected: HTTP 202, outcome ignored, and NO notification forwarded to the channel."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 202', () => pm.response.to.have.status(202));",
+              "pm.test('outcome is ignored', () => pm.expect(pm.response.json().outcome).to.eql('ignored'));",
+              "pm.test('Response does not echo tokens', () => { const t = pm.variables.get('event_token'); if (t) { pm.expect(pm.response.text()).to.not.include(t); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid coordinates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "{{event_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2601199\",\n  \"event_type\": \"transaction.completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Transaction with latitude 999. Expected: HTTP 400 invalid_coordinates and no delivery."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('error is invalid_coordinates', () => pm.expect(pm.response.json().error).to.eql('invalid_coordinates'));",
+              "pm.test('Response does not echo tokens', () => { const t = pm.variables.get('event_token'); if (t) { pm.expect(pm.response.text()).to.not.include(t); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inspect receiver deliveries",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mock_base}}/mock/channel/deliveries",
+          "host": [
+            "{{mock_base}}"
+          ],
+          "path": [
+            "mock",
+            "channel",
+            "deliveries"
+          ]
+        },
+        "description": "Testing-only receiver inspection endpoint. Shows the real stored deliveries (delivery id, timestamp, payload)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Every stored payload has exactly the schema keys', () => { const keys = ['event','transaction_id','order_id','status','amount_inr','location','weather','completed_at']; pm.response.json().deliveries.forEach((d) => pm.expect(Object.keys(d.payload).sort()).to.eql(keys.slice().sort())); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mock transaction lookup",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mock_base}}/mock/transactions/TXN-2601101",
+          "host": [
+            "{{mock_base}}"
+          ],
+          "path": [
+            "mock",
+            "transactions",
+            "TXN-2601101"
+          ]
+        },
+        "description": "Authoritative transaction lookup on the local mock service."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('transaction_id is TXN-2601101', () => pm.expect(pm.response.json().transaction_id).to.eql('TXN-2601101'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "NEGATIVE Missing event token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('error is unauthorized', () => pm.expect(pm.response.json().error).to.eql('unauthorized'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2601101\",\n  \"event_type\": \"transaction.completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "No X-Event-Token header. Expected: HTTP 401 and no delivery."
+      }
+    },
+    {
+      "name": "NEGATIVE Wrong event token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('error is unauthorized', () => pm.expect(pm.response.json().error).to.eql('unauthorized'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "wrong-token-for-test",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2601101\",\n  \"event_type\": \"transaction.completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Invalid X-Event-Token value. Expected: HTTP 401 and no delivery."
+      }
+    },
+    {
+      "name": "NEGATIVE Unknown transaction ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+              "pm.test('error is transaction_not_found', () => pm.expect(pm.response.json().error).to.eql('transaction_not_found'));",
+              "pm.test('Response does not echo tokens', () => { const t = pm.variables.get('event_token'); if (t) { pm.expect(pm.response.text()).to.not.include(t); } });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "{{event_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"TXN-2609999\",\n  \"event_type\": \"transaction.completed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Transaction ID that does not exist. Expected: HTTP 404 and no delivery."
+      }
+    },
+    {
+      "name": "NEGATIVE Malformed JSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('error is malformed_json', () => pm.expect(pm.response.json().error).to.eql('malformed_json'));",
+              "pm.test('Response does not echo tokens', () => { const t = pm.variables.get('event_token'); if (t) { pm.expect(pm.response.text()).to.not.include(t); } });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "X-Event-Token",
+            "value": "{{event_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{middleware_base}}/api/transaction-event",
+          "host": [
+            "{{middleware_base}}"
+          ],
+          "path": [
+            "api",
+            "transaction-event"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{bad json",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Body is not valid JSON. Expected: HTTP 400 malformed_json and no delivery."
+      }
+    },
+    {
+      "name": "Mock weather lookup",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Has current weather fields', () => { const c = pm.response.json().current; pm.expect(c.temperature_2m).to.be.a('number'); pm.expect(c.relative_humidity_2m).to.be.a('number'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "Fixed-response weather sample for Hyderabad on the local mock service (used with WEATHER_MODE=mock).",
+        "url": {
+          "raw": "{{mock_base}}/mock/weather?latitude=17.385&longitude=78.487",
+          "host": [
+            "{{mock_base}}"
+          ],
+          "path": [
+            "mock",
+            "weather"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "17.385"
+            },
+            {
+              "key": "longitude",
+              "value": "78.487"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

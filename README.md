@@ -82,3 +82,11 @@ and the raw receiver records in `evidence/`.
 - Request body limit, strict ID format, coordinate validation
 - Every network call has a timeout of at most 2500 ms and there are no retries
 - Outbound payload is built only from the authoritative transaction and weather data
+
+## Postman
+
+`postman/Spice_Transaction_Weather.postman_collection.json` contains 14 documented requests
+(five success events, failed transaction, invalid coordinates, missing and wrong token, unknown ID,
+malformed JSON, receiver inspection, mock transaction and weather lookups) with assertions in each
+Tests tab. Import it, set the collection variable `event_token` to your local EVENT_TOKEN as a
+current value (never commit it), then run the requests. Tokens are intentionally empty in the repository.
